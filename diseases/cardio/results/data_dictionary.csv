@@ -1,0 +1,18 @@
+column,meaning,type,missing allowed
+row_index,row number in the raw file (for tracing changes),int,no
+id,patient id (NOT unique: 150 ids are each shared by two different people),int,no
+split_group,rows that must stay on the same side of the split (shared id or identical features),int,no
+age_years,age in years,float,yes (NaN)
+gender,"1 = female, 2 = male",binary,no
+height,height in cm,float,yes (NaN)
+weight,weight in kg,float,yes (NaN)
+bmi,weight / height(m)^2,float,yes (NaN)
+ap_hi,systolic blood pressure,float,yes (NaN)
+ap_lo,diastolic blood pressure,float,yes (NaN)
+pulse_pressure,ap_hi - ap_lo,float,yes (NaN)
+cholesterol,"1 normal, 2 above normal, 3 well above normal",ordinal,yes (NaN)
+gluc,"glucose, same scale as cholesterol",ordinal,yes (NaN)
+smoke,1 = smoker,binary,yes (NaN)
+alco,1 = drinks alcohol,binary,yes (NaN)
+active,1 = physically active,binary,yes (NaN)
+cardio,TARGET: 1 = heart disease,binary (target),no

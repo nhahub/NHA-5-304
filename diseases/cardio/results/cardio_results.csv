@@ -1,0 +1,17 @@
+metric,value
+model,HistGradientBoosting
+test_rows,14001
+threshold,0.43
+roc_auc,0.8065
+roc_auc_ci95_low,0.7993
+roc_auc_ci95_high,0.8135
+pr_auc,0.7882
+accuracy,0.7354
+precision,0.7208
+recall,0.7677
+specificity,0.7031
+f1,0.7435
+true_negatives,4925
+false_positives,2080
+false_negatives,1625
+true_positives,5371

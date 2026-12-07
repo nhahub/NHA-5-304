@@ -1,0 +1,46 @@
+step,rule,column,n_cells,action,reason
+Cell 9 text and formats,split 'hi/lo' text,ap_hi,613,kept the number before '/',ap_hi held a full reading such as '120/80'
+Cell 9 text and formats,split 'hi/lo' text,ap_lo,613,filled with the number after '/',ap_lo was empty and the full reading was in ap_hi
+Cell 9 text and formats,unreadable number,id,0,-> NaN,text that is not a plain number cannot be read safely
+Cell 9 text and formats,unreadable number,age,0,-> NaN,text that is not a plain number cannot be read safely
+Cell 9 text and formats,unit text removed,height,1353,'170 cm' -> 170,the unit is already known from the column
+Cell 9 text and formats,unreadable number,height,0,-> NaN,text that is not a plain number cannot be read safely
+Cell 9 text and formats,unit text removed,weight,1333,'170 kg' -> 170,the unit is already known from the column
+Cell 9 text and formats,unreadable number,weight,0,-> NaN,text that is not a plain number cannot be read safely
+Cell 9 text and formats,unreadable number,ap_hi,0,-> NaN,text that is not a plain number cannot be read safely
+Cell 9 text and formats,unreadable number,ap_lo,0,-> NaN,text that is not a plain number cannot be read safely
+Cell 9 text and formats,label spelling unified,gender,10460,text label -> code,the same answer was written in several ways
+Cell 9 text and formats,unknown label,gender,0,-> NaN,the label is not one of the known spellings
+Cell 9 text and formats,label spelling unified,smoke,6981,text label -> code,the same answer was written in several ways
+Cell 9 text and formats,unknown label,smoke,0,-> NaN,the label is not one of the known spellings
+Cell 9 text and formats,label spelling unified,alco,7077,text label -> code,the same answer was written in several ways
+Cell 9 text and formats,unknown label,alco,0,-> NaN,the label is not one of the known spellings
+Cell 9 text and formats,label spelling unified,active,6972,text label -> code,the same answer was written in several ways
+Cell 9 text and formats,unknown label,active,0,-> NaN,the label is not one of the known spellings
+Cell 9 text and formats,invalid code,cholesterol,2217,-> NaN,"only [1, 2, 3] are valid codes"
+Cell 9 text and formats,invalid code,gluc,0,-> NaN,"only [1, 2, 3] are valid codes"
+Cell 9 text and formats,invalid code,cardio,0,-> NaN,"only [0, 1] are valid codes"
+Cell 10 age,days -> years,age,61649,divided by 365.25,"most rows store age in days, some in years"
+Cell 10 age,"age outside [18, 100] years",age_years,0,-> NaN,not a plausible adult age
+"Cell 11 height, weight, blood pressure",sign flip,ap_hi,84,minus sign removed,blood pressure cannot be negative
+"Cell 11 height, weight, blood pressure",missing trailing zero,ap_hi,173,x 10,1-29 mmHg is impossible; a dropped final 0 (12 -> 120) is the clear typo
+"Cell 11 height, weight, blood pressure",extra trailing zero(s),ap_hi,82,/ 10 (or / 100),"> 300 mmHg is impossible; the number ends in 0, so an extra 0 is the clear typo"
+"Cell 11 height, weight, blood pressure",rounded to whole mmHg,ap_hi,0,rounded,blood pressure is recorded in whole mmHg
+"Cell 11 height, weight, blood pressure",sign flip,ap_lo,1,minus sign removed,blood pressure cannot be negative
+"Cell 11 height, weight, blood pressure",missing trailing zero,ap_lo,28,x 10,1-29 mmHg is impossible; a dropped final 0 (12 -> 120) is the clear typo
+"Cell 11 height, weight, blood pressure",extra trailing zero(s),ap_lo,846,/ 10 (or / 100),"> 300 mmHg is impossible; the number ends in 0, so an extra 0 is the clear typo"
+"Cell 11 height, weight, blood pressure",rounded to whole mmHg,ap_lo,0,rounded,blood pressure is recorded in whole mmHg
+"Cell 11 height, weight, blood pressure",systolic/diastolic swapped,ap_hi,123,values exchanged,ap_hi < ap_lo while both fit the other role: the two boxes were filled the wrong way round
+"Cell 11 height, weight, blood pressure",systolic/diastolic swapped,ap_lo,123,values exchanged,ap_hi < ap_lo while both fit the other role: the two boxes were filled the wrong way round
+"Cell 11 height, weight, blood pressure","outside [120, 220]",height,262,-> NaN,outside the adult clinical range and no clear typo rule fixes it
+"Cell 11 height, weight, blood pressure","outside [30, 200]",weight,216,-> NaN,outside the adult clinical range and no clear typo rule fixes it
+"Cell 11 height, weight, blood pressure","outside [70, 250]",ap_hi,62,-> NaN,outside the adult clinical range and no clear typo rule fixes it
+"Cell 11 height, weight, blood pressure","outside [40, 150]",ap_lo,92,-> NaN,outside the adult clinical range and no clear typo rule fixes it
+"Cell 11 height, weight, blood pressure",pulse pressure <= 10,ap_hi,108,-> NaN,ap_hi - ap_lo must be above the clinical floor; we cannot tell which of the two is wrong
+"Cell 11 height, weight, blood pressure",pulse pressure <= 10,ap_lo,108,-> NaN,ap_hi - ap_lo must be above the clinical floor; we cannot tell which of the two is wrong
+Cell 12 BMI consistency,copy error (height typed into weight),weight,11,-> NaN,weight equal to height (e.g. 164 cm and 164 kg) is a copy error; height is kept
+Cell 12 BMI consistency,possible height/weight swap,height,3,-> NaN,tiny height with heavy weight; swapping would look realistic but is not certain
+Cell 12 BMI consistency,possible height/weight swap,weight,3,-> NaN,tiny height with heavy weight; swapping would look realistic but is not certain
+Cell 12 BMI consistency,tiny height,height,0,-> NaN,height < 140 cm with an impossible BMI
+Cell 12 BMI consistency,"impossible BMI, cause unclear",height,0,-> NaN,"BMI outside [10, 70] and no pattern explains it"
+Cell 12 BMI consistency,"impossible BMI, cause unclear",weight,0,-> NaN,"BMI outside [10, 70] and no pattern explains it"
