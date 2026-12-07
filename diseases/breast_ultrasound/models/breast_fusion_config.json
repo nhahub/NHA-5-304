@@ -1,0 +1,19 @@
+{
+  "disease": "breast_ultrasound",
+  "classes": [
+    "benign",
+    "malignant",
+    "normal"
+  ],
+  "img_size": 224,
+  "models": {
+    "resnet50": "/content/drive/MyDrive/busi_models/best_resnet50_sqrt.keras",
+    "densenet121": "/content/drive/MyDrive/busi_models/best_densenet121.keras",
+    "efficientnetb0": "/content/drive/MyDrive/busi_models/best_efficientnetb0.keras"
+  },
+  "weights": {
+    "resnet50": 0.32616559075908635,
+    "densenet121": 0.3583384526914035,
+    "efficientnetb0": 0.3154959565495101
+  }
+}
