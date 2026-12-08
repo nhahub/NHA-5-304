@@ -8,13 +8,11 @@ command -v "$PY" >/dev/null 2>&1 || { echo "Python 3 was not found. Install Pyth
 echo "============================================================"
 echo " Diagnostic tool - starting"
 echo "============================================================"
-echo "[1/4] Preparing the environment..."
-[ -d .venv ] || "$PY" -m venv .venv
-source .venv/bin/activate
-echo "[2/4] Installing requirements (first time takes a few minutes)..."
-pip install -q -r requirements.txt || { echo "Installing failed. Read the message above and send it to the team."; exit 1; }
+echo "[1/4] Using the Python that is already installed (no separate environment, nothing is downloaded twice)."
+echo "[2/4] Installing only what is missing (packages you already have are skipped)..."
+"$PY" -m pip install -q -r requirements.txt || { echo "Installing failed. Read the message above and send it to the team."; exit 1; }
 echo "[3/4] Checking the breast models (the first time downloads about 410 MB, with a progress bar)..."
-python download_models.py
+"$PY" download_models.py
 echo
 echo "[4/4] Starting the server and loading the models..."
 echo
@@ -40,4 +38,4 @@ echo "The browser opens by itself when everything is ready. Do not close this wi
   done
 ) &
 
-uvicorn main:app
+"$PY" -m uvicorn main:app

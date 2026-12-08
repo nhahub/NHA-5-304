@@ -14,11 +14,9 @@ if errorlevel 1 (
 echo ============================================================
 echo  Diagnostic tool - starting
 echo ============================================================
-echo [1/4] Preparing the environment...
-if not exist .venv python -m venv .venv
-call .venv\Scripts\activate
-echo [2/4] Installing requirements (first time takes a few minutes)...
-pip install -q -r requirements.txt
+echo [1/4] Using the Python that is already installed (no separate environment, nothing is downloaded twice).
+echo [2/4] Installing only what is missing (packages you already have are skipped)...
+python -m pip install -q -r requirements.txt
 if errorlevel 1 (
   echo Installing failed. Read the message above and send it to the team.
   pause
@@ -38,5 +36,5 @@ echo The browser opens by itself when everything is ready. Do not close this win
 REM Wait in the background until the server answers, then open the website.
 start "" /b powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0backend\wait_open.ps1"
 
-uvicorn main:app
+python -m uvicorn main:app
 pause
