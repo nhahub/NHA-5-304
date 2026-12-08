@@ -1,0 +1,21 @@
+# Large model files (kept on Hugging Face / Drive, not in GitHub)
+backend/models/*.keras
+*.keras
+*.h5
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Notebook run caches and Colab leftovers
+cardio_checkpoints/
+sample_data/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
